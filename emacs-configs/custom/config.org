@@ -4055,7 +4055,13 @@ evaluated each time it is built, so they follow the current season."
                          ((org-agenda-overriding-header "🌊 Low Energy (unmedicated ok)")
                           (org-agenda-sorting-strategy '(priority-down effort-up)))))
              ((org-agenda-block-separator nil)
-              (org-agenda-overriding-header (a3madkour/-dashboard-header)))))))
+              (org-agenda-overriding-header (a3madkour/-dashboard-header))
+              ;; The day agenda already shows what is scheduled for today or
+              ;; earlier and deadlines inside their warning period; keep those
+              ;; out of the This Week and energy lists so nothing shows twice.
+              (org-agenda-tags-todo-honor-ignore-options 't)
+              (org-agenda-todo-ignore-scheduled 'past)
+              (org-agenda-todo-ignore-deadlines 'near))))))
 
 (defun a3madkour/-archive-current-season (accomplishments)
   "Rename the existing `* Current Season:' heading in the current buffer to
