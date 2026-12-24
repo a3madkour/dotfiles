@@ -1528,6 +1528,14 @@ Standard activation from the [[https://github.com/lassik/emacs-format-all-the-co
 (use-package gdscript-mode
   :ensure t)
 #+end_src
+**** Project root
+Treat a directory holding =project.godot= as a project root. Without this, a
+Godot project outside version control has no root =project.el= can find, and
+=lsp-auto-guess-root= falls back to each script's own directory.
+#+begin_src emacs-lisp
+(with-eval-after-load 'project
+  (add-to-list 'project-vc-extra-root-markers "project.godot"))
+#+end_src
 **** Signal navigation
 [[file:/Stuff/a3madkour/Sync/Workspace/godot-emacs-signals][godot-signals]] answers "who handles this signal?" by asking a headless Godot
 process rather than by parsing. Godot's wiring lives in two places no single
